@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:mi_proyecto_1/user_model.dart';
+import 'package:mi_proyecto_1/user/domain/models/user_model.dart';
 
 class AuthService {
   final String baseUrl = 'http://localhost:3000/users';

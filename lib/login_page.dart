@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mi_proyecto_1/user/application/providers/user_username_provider.dart';
 
 import 'package:mi_proyecto_1/user_service.dart';
+import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -27,6 +29,11 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     if (user != null) {
+      Provider.of<UserUsernameProvider>(
+        context,
+        listen: false,
+      ).setUsername(user.name);
+
       Navigator.pushReplacementNamed(context, '/products');
     } else {
       ScaffoldMessenger.of(

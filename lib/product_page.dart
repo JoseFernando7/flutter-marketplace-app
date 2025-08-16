@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mi_proyecto_1/custom_bottom_nav.dart';
 import 'package:mi_proyecto_1/product_model.dart';
 import 'package:mi_proyecto_1/product_service.dart';
+import 'package:mi_proyecto_1/user/application/providers/user_username_provider.dart';
+import 'package:provider/provider.dart';
 
 class ProductPage extends StatefulWidget {
   const ProductPage({super.key});
@@ -22,12 +24,15 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   Widget build(BuildContext context) {
+    final String userName =
+        Provider.of<UserUsernameProvider>(context).username ?? 'Guest';
+
     return Scaffold(
       appBar: AppBar(
-        title: const Padding(
+        title: Padding(
           padding: EdgeInsets.all(8.0),
           child: Text(
-            "Hi, Jose",
+            "Hi, $userName",
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
         ),
